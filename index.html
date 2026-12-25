@@ -1,210 +1,130 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#091819">
-<meta name="description" content="THE LAST MESSAGE｜最後一封電報 — 復古懸疑英文打字冒險遊戲。">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#091716">
 <title>THE LAST MESSAGE｜最後一封電報</title>
 <style>
-:root{--bg:#091819;--panel:#122729;--panel2:#0d2021;--gold:#d5b16c;--paper:#eee4cc;--muted:#a6b8b4;--line:#345052;--green:#8ac49b;--red:#d77b72}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(circle at 75% 0%,#173435 0,transparent 34%),var(--bg);color:var(--paper);font-family:Georgia,"Microsoft JhengHei",sans-serif}
-button,input{font:inherit}
-button{cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:#17201d;padding:12px 18px;font-weight:bold;border-radius:4px;transition:.18s}
-button:hover{filter:brightness(1.12);transform:translateY(-1px)}
-button:disabled{opacity:.38;cursor:not-allowed;transform:none}
-.secondary{background:transparent;color:var(--gold)}
-header{position:sticky;top:0;z-index:10;padding:15px 5%;border-bottom:1px solid var(--line);background:#091819ed;backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.brand{color:var(--gold);letter-spacing:2px;font-weight:bold}
-nav{display:flex;gap:7px;flex-wrap:wrap}
-nav button{padding:8px 12px;font-size:.9rem}
-nav button.active{background:var(--gold);color:#17201d}
-main{max-width:1050px;margin:auto;padding:34px 20px 65px;min-height:75vh}
-.page{display:none}.page.active{display:block;animation:appear .25s ease}
-@keyframes appear{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
-.eyebrow{color:var(--gold);letter-spacing:3px;font-size:.78rem}
-h1{font-size:clamp(2rem,6vw,4rem);line-height:1.15;margin:17px 0}
-h2{color:var(--gold)}p{line-height:1.8}.muted{color:var(--muted)}
-.hero{min-height:390px;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,6vw,65px);border:1px solid var(--line);background:linear-gradient(135deg,#163335,#091819 75%);position:relative;overflow:hidden}
-.hero:after{content:"✉";position:absolute;right:5%;bottom:-50px;font-size:clamp(140px,25vw,280px);color:#d5b16c12}
-.hero>*{position:relative;z-index:1}.tagline{letter-spacing:2px;color:var(--gold)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-top:22px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px}
-.card h3{color:var(--gold)}.number{font-size:1.8rem;color:var(--gold)}
-.card p{color:var(--muted);font-size:.93rem}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.rule{border:0;border-top:1px solid var(--line);margin:24px 0}
-.mapline{border-left:2px solid var(--gold);margin:20px 0 20px 12px;padding-left:20px}
-.level{margin-bottom:16px}.level button{width:100%;text-align:left}.level button small{display:block;margin-top:6px;font-weight:normal;color:inherit;opacity:.8}
-.paper{background:#e8dec4;color:#26302b;padding:23px;border-radius:3px;font-family:monospace;box-shadow:0 8px 25px #0003}
-.target{font-size:1.2rem;line-height:2;overflow-wrap:anywhere;white-space:pre-wrap}
-.char-correct{color:#237b48;background:#d1e7d3}.char-wrong{color:#a52e2e;background:#f2c9c5;text-decoration:underline}.char-current{border-bottom:2px solid #9a702f}
-input{width:100%;margin:14px 0;padding:15px;background:#071314;color:var(--paper);border:1px solid var(--gold);border-radius:4px;outline:none}
-input:focus{box-shadow:0 0 0 3px #d5b16c30}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:#0a1c1d;padding:14px;text-align:center;border:1px solid var(--line)}
-.stat strong{display:block;color:var(--gold);font-size:1.4rem;margin-top:8px}
-.notice{padding:14px;border-left:3px solid var(--gold);background:#192d2c;margin:16px 0;line-height:1.7}
-.notice.success{border-color:var(--green)}.notice.fail{border-color:var(--red)}
-.progress{height:7px;background:#233b3c;border-radius:9px;overflow:hidden;margin:13px 0}.progress span{display:block;height:100%;background:var(--gold);width:0;transition:width .15s}
-.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:5px 9px;font-size:.8rem;letter-spacing:1px}
-footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--line);font-size:.85rem}
-.small{font-size:.88rem}.hidden{display:none!important}
-@media(max-width:600px){header{padding:13px}nav{width:100%}nav button{flex:1;padding:9px 4px;font-size:.78rem}main{padding:23px 14px 45px}.stats{grid-template-columns:1fr}.hero{min-height:350px}.row button{width:100%}}
+:root{--bg:#081514;--panel:#112624;--panel2:#193331;--gold:#d7b875;--paper:#eee4cc;--muted:#a9b8b1;--line:#385451;--green:#86d3a0;--red:#f07870;--blue:#91bdd8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#28504a 0,transparent 42%),var(--bg);color:var(--paper);font-family:Georgia,"Noto Serif TC","Microsoft JhengHei",serif}button{font:inherit;cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:#17211d;padding:11px 16px;border-radius:4px;font-weight:bold;transition:.16s}button:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-2px)}button:disabled{opacity:.35;cursor:not-allowed}.ghost{background:transparent;color:var(--gold)}.danger{border-color:var(--red);color:var(--red);background:transparent}
+header{position:sticky;top:0;z-index:10;background:#081514ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{letter-spacing:2px;color:var(--gold);font-weight:bold}nav{display:flex;gap:6px;flex-wrap:wrap}nav button{padding:8px 12px;font-size:.86rem}nav button.active{background:var(--gold);color:#17211d}
+main{max-width:1120px;margin:auto;padding:28px 18px 65px;min-height:78vh}.page{display:none}.page.active{display:block;animation:appear .3s ease}@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}@keyframes flash{0%{background:#8f2929}100%{background:transparent}}@keyframes pop{0%{transform:scale(.75);opacity:0}100%{transform:scale(1);opacity:1}}
+h1{font-size:clamp(2.2rem,6vw,4.1rem);line-height:1.1;margin:14px 0}h2,h3{color:var(--gold)}p{line-height:1.75}.eyebrow{color:var(--gold);letter-spacing:3px;font-size:.75rem}.muted{color:var(--muted)}.small{font-size:.84rem}.hero{padding:clamp(25px,6vw,65px);min-height:390px;background:linear-gradient(130deg,#1b403b,#0c1d1c 75%);border:1px solid var(--line);position:relative;overflow:hidden}.hero:after{content:"✉";position:absolute;right:4%;bottom:-70px;font-size:clamp(170px,30vw,330px);color:#d7b87512}.hero>*{position:relative;z-index:1}.tagline{color:var(--gold);letter-spacing:2px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;margin:18px 0}.card{background:linear-gradient(145deg,var(--panel),#0c1b1a);border:1px solid var(--line);border-radius:6px;padding:17px}.card p{color:var(--muted);font-size:.91rem}.big{font-size:1.8rem;color:var(--gold)}.notice{padding:13px 15px;background:#1a302d;border-left:3px solid var(--gold);margin:14px 0;line-height:1.7}.notice.good{border-color:var(--green)}.notice.bad{border-color:var(--red)}.divider{border:0;border-top:1px solid var(--line);margin:22px 0}
+.progress{height:9px;background:#263c39;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#9d7941,var(--gold));transition:width .25s}.level-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:11px}.level-card{background:#102321;border:1px solid var(--line);padding:15px;border-radius:5px;text-align:left;color:var(--paper);width:100%;min-height:118px}.level-card.open{border-color:#a88a51}.level-card.done{border-color:var(--green)}.level-card .level-no{color:var(--gold);font-size:.75rem;letter-spacing:2px}.level-card strong{display:block;margin:7px 0}.level-card small{color:var(--muted)}
+.character{display:flex;gap:14px;align-items:center;background:linear-gradient(110deg,#1b3934,#102321);border:1px solid var(--line);padding:15px;border-radius:6px;margin:15px 0}.portrait{width:58px;height:58px;flex:0 0 58px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:1.8rem;background:#0a1a18}.character strong{color:var(--gold)}.character p{margin:5px 0 0}
+.game-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(230px,.8fr);gap:15px;align-items:start}.game-main,.side-panel{background:#102321;border:1px solid var(--line);border-radius:6px;padding:17px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.stat{background:#091918;border:1px solid var(--line);padding:10px;text-align:center;color:var(--muted);font-size:.8rem}.stat strong{display:block;color:var(--gold);font-size:1.35rem;margin-top:5px}.target-paper{background:var(--paper);color:#25302a;padding:20px;border-radius:3px;font-family:Consolas,monospace;box-shadow:0 8px 22px #0004;margin:14px 0}.target-text{font-size:clamp(1rem,2.3vw,1.23rem);line-height:2;overflow-wrap:anywhere;white-space:pre-wrap}.correct{color:#177044;background:#cce7d4}.wrong{color:#a11e25;background:#f4c7c4;text-decoration:underline}.cursor{border-bottom:3px solid #b18437}.typing-input{width:100%;padding:14px;background:#071312;color:var(--paper);border:1px solid var(--gold);border-radius:4px;font-size:1rem;outline:none}.typing-input:focus{box-shadow:0 0 0 3px #d7b87530}.typing-input:disabled{opacity:.6}
+.keyboard{display:grid;gap:5px;margin-top:14px;user-select:none}.key-row{display:flex;justify-content:center;gap:4px}.key{flex:1;max-width:48px;min-width:0;padding:10px 2px;background:#1b302d;border:1px solid #4a625c;color:var(--paper);border-radius:4px;text-align:center;font: .85rem Consolas,monospace;box-shadow:0 3px #07100f}.key.wide{max-width:100px;flex:1.8}.key.space{max-width:260px;flex:5}.key.hit{background:#47795d;border-color:var(--green);transform:translateY(2px);box-shadow:none}.key.miss{background:#8b3535;border-color:var(--red);animation:shake .25s}.key.next{border-color:var(--gold);color:var(--gold);box-shadow:0 0 10px #d7b87535}
+.hearts{letter-spacing:4px;color:var(--red);font-size:1.2rem}.stage-pill{display:inline-block;padding:5px 9px;border:1px solid var(--gold);color:var(--gold);font-size:.76rem;margin:2px}.result{padding:20px;border:1px solid var(--gold);background:#172c29;animation:pop .3s}.result h2{margin-top:0}.clue{min-height:150px}.locked{opacity:.5}.achievement{display:flex;gap:12px;align-items:center}.medal{font-size:2rem}.achievement.off .medal{filter:grayscale(1);opacity:.35}
+footer{text-align:center;color:var(--muted);padding:22px;border-top:1px solid var(--line);font-size:.83rem}
+@media(max-width:760px){header{padding:10px 12px}.brand{font-size:.86rem}nav{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}nav button{font-size:.75rem;padding:8px 3px}main{padding:20px 12px 45px}.game-layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(4,1fr)}.key{padding:11px 1px;font-size:.75rem}.game-main,.side-panel{padding:12px}}
+@media(max-width:420px){.stats{grid-template-columns:repeat(2,1fr)}.hero{min-height:340px}.key-row{gap:3px}.key{font-size:.67rem;padding:10px 0}.character{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">✉ THE LAST MESSAGE</div>
-  <nav aria-label="主要導覽">
-    <button class="active" data-page="home">首頁</button>
-    <button data-page="map">秘密地圖</button>
-    <button data-page="clues">線索收藏</button>
-    <button data-page="results">任務紀錄</button>
-  </nav>
-</header>
+<header><div class="brand">✉ THE LAST MESSAGE</div><nav><button class="active" data-page="home">首頁</button><button data-page="map">關卡地圖</button><button data-page="collection">線索收藏</button><button data-page="record">成績與成就</button></nav><button id="sound" class="ghost">♫ 音效開</button></header>
 <main>
 <section id="home" class="page active">
-  <div class="hero">
-    <div class="eyebrow">CLASSIFIED TRANSMISSION · 1947</div>
-    <h1>最後一封電報<br>THE LAST MESSAGE</h1>
-    <p class="tagline">Every Word Reveals the Truth.</p>
-    <p>一封來源不明的電報，一段被抹去的歷史。<br>你的任務是準確傳送每一則英文訊息，蒐集線索，找出真相。</p>
-    <div class="row" style="justify-content:flex-start"><button onclick="showPage('map')">開始調查 →</button><span class="badge">4 個調查任務</span></div>
-  </div>
-  <div class="cards">
-    <div class="card"><div class="number">01</div><h3>傳送訊息</h3><p>從基礎單字到完整英文句子，逐步提升打字能力。</p></div>
-    <div class="card"><div class="number">02</div><h3>探索秘密</h3><p>完成任務以解鎖下一個調查地點。</p></div>
-    <div class="card"><div class="number">03</div><h3>蒐集證據</h3><p>閱讀每份線索，逐漸拼湊失落電報的真相。</p></div>
-  </div>
-  <div class="notice"><strong>調查須知</strong><br>選擇關卡後按「開始任務」。請依照電報內容輸入，大小寫與空格都必須一致。時間結束前完成輸入即可通關。</div>
+ <div class="hero"><div class="eyebrow">CLASSIFIED TRANSMISSION · 1947</div><h1>最後一封電報<br>THE LAST MESSAGE</h1><p class="tagline">Every Word Reveals the Truth.</p><p>1947 年，舊城電報局收到一封沒有署名的訊息。你將接手夜班工作，在倒數時間內正確傳送電報、解鎖調查地點，並找出失蹤電報員 Eleanor 留下的秘密。</p><div class="actions"><button onclick="go('map')">進入調查 →</button><button class="ghost" onclick="go('record')">查看任務紀錄</button></div></div>
+ <div class="character"><div class="portrait">🕵</div><div><strong>值班主管｜Arthur</strong><p>「新來的電報員，這裡的每一封訊息都很重要。完成訓練後，我會讓你接觸真正的案件。」</p></div></div>
+ <div class="cards"><div class="card"><div class="big">20</div><h3>個正式關卡</h3><p>由字母、單字、短句到長篇訊息，逐步提升難度。</p></div><div class="card"><div class="big">5</div><h3>個調查章節</h3><p>每章都有新地點、角色對話與故事線索。</p></div><div class="card"><div class="big">∞</div><h3>反覆挑戰</h3><p>可重玩已解鎖關卡，刷新個人最佳成績。</p></div></div>
+ <div class="notice">遊戲提示：使用實體鍵盤或畫面上的虛擬鍵盤輸入。打錯字會扣除生命並觸發錯誤提示；時間歸零或生命用完，任務就會失敗。</div>
 </section>
-<section id="map" class="page">
-  <div class="eyebrow">MISSION ARCHIVE</div><h1>秘密地圖</h1><p class="muted">每完成一項任務，就離真相更近一步。通過前一關即可解鎖下一關。</p>
-  <div class="cards" style="margin-bottom:22px"><div class="card"><p>已解鎖關卡</p><div class="number" id="mapUnlocked">1 / 4</div></div><div class="card"><p>已收集線索</p><div class="number" id="mapClues">0 / 4</div></div></div>
-  <div class="mapline" id="levelList"></div>
-</section>
-<section id="typing" class="page">
-  <div class="eyebrow" id="missionTag">TRANSMISSION IN PROGRESS</div><h1 id="missionTitle">新手電報員</h1><p class="muted" id="missionDesc"></p>
-  <div class="stats">
-    <div class="stat">剩餘時間<strong id="timer">60</strong></div>
-    <div class="stat">正確率<strong id="accuracy">100%</strong></div>
-    <div class="stat">打字速度<strong id="wpm">0</strong><span class="small muted">WPM</span></div>
-  </div>
-  <div class="progress"><span id="typingProgress"></span></div>
-  <hr class="rule">
-  <div class="paper"><p><strong>INCOMING MESSAGE / 收到的電報</strong></p><div class="target" id="targetText"></div></div>
-  <label for="typingInput">請在下方輸入電報內容：</label>
-  <input id="typingInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Click here and start typing..." disabled>
-  <div class="row"><span id="typingStatus" class="muted">按下開始任務後即可輸入。</span><button id="startBtn" onclick="startMission()">開始任務</button></div>
-  <div id="feedback" class="notice hidden" aria-live="polite"></div>
-  <div class="row" style="margin-top:15px"><button class="secondary" onclick="showPage('map')">返回地圖</button><button class="secondary" onclick="resetCurrent()">重新挑戰</button></div>
-</section>
-<section id="clues" class="page">
-  <div class="eyebrow">EVIDENCE ROOM</div><h1>線索收藏</h1><p>每份成功傳送的電報，都藏著一段重要證據。</p><div id="clueList" class="cards"></div>
-</section>
-<section id="results" class="page">
-  <div class="eyebrow">MISSION REPORT</div><h1>任務紀錄</h1>
-  <div class="cards">
-    <div class="card"><p>已完成關卡</p><div class="number" id="completedCount">0 / 4</div></div>
-    <div class="card"><p>累積得分</p><div class="number" id="totalScore">0</div></div>
-    <div class="card"><p>最高打字速度</p><div class="number" id="bestWpm">0</div><p>WPM（每分鐘字數）</p></div>
-  </div>
-  <hr class="rule"><h2>調查報告</h2><div id="history" class="card">目前還沒有任務紀錄。開始第一個任務吧！</div>
-  <div class="row" style="margin-top:16px"><button onclick="showPage('map')">繼續調查</button><button class="secondary" onclick="resetProgress()">重設所有進度</button></div>
-  <p class="muted small">進度只會儲存在目前使用的瀏覽器與裝置中。清除瀏覽器資料或更換裝置可能會使紀錄消失。</p>
-</section>
-</main>
-<footer>THE LAST MESSAGE · Every Word Reveals the Truth.</footer>
+<section id="map" class="page"><div class="eyebrow">MISSION CONTROL</div><h1>關卡地圖</h1><p class="muted">完成關卡取得星級與經驗值。每完成一關即可解鎖下一關，章節首領任務將考驗你的速度與準確度。</p><div class="cards"><div class="card">調查進度<div class="big" id="progressText">0 / 20</div><div class="progress"><span id="overallProgress"></span></div></div><div class="card">電報員等級<div class="big" id="rank">Lv. 1</div><p id="xpText">0 XP</p></div><div class="card">最高連續正確<div class="big" id="bestCombo">0</div><p>COMBO</p></div></div><div id="chapterList"></div></section>
+<section id="game" class="page"><div class="eyebrow" id="gameChapter">CHAPTER</div><h1 id="gameTitle">任務名稱</h1><div class="character"><div class="portrait" id="npcIcon">🕵</div><div><strong id="npcName">Arthur</strong><p id="npcLine">準備好接收電報了嗎？</p></div></div>
+ <div class="game-layout"><div class="game-main"><div class="row"><span class="stage-pill" id="difficulty">BEGINNER</span><span class="hearts" id="lives">♥ ♥ ♥</span></div><div class="stats"><div class="stat">倒數<strong id="time">30</strong></div><div class="stat">正確率<strong id="acc">100%</strong></div><div class="stat">速度<strong id="speed">0</strong> WPM</div><div class="stat">連擊<strong id="combo">0</strong></div></div><div class="progress"><span id="levelProgress"></span></div><div class="target-paper"><div class="small">INCOMING TELEGRAM / 收到的電報</div><div id="target" class="target-text"></div></div><input id="answer" class="typing-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="按下「開始任務」後輸入..." disabled><div class="row" style="margin-top:10px"><span class="muted small" id="gameHint">按開始後，使用鍵盤輸入訊息。</span><button id="start" onclick="startGame()">開始任務</button></div><div id="message" class="notice" aria-live="polite">準備接收訊息。</div><div class="row"><button class="ghost" onclick="go('map')">返回地圖</button><button class="ghost" onclick="retry()">重新挑戰</button></div></div>
+ <aside class="side-panel"><h3>電報操作鍵盤</h3><p class="muted small">可點擊按鍵輸入，也可以使用電腦實體鍵盤。空白鍵代表空格。</p><div class="keyboard" id="keyboard"></div><hr class="divider"><h3>任務目標</h3><p id="objective" class="muted small">在時間內完成訊息。</p><p class="small">通關條件：完成全文、正確率至少 85%，且保有生命值。</p></aside></div></section>
+<section id="collection" class="page"><div class="eyebrow">EVIDENCE ARCHIVE</div><h1>線索收藏</h1><p>完成章節任務，收集電報碎片，拼湊 Eleanor 的故事。</p><div id="clues" class="cards"></div></section>
+<section id="record" class="page"><div class="eyebrow">PERSONNEL RECORD</div><h1>成績與成就</h1><div class="cards"><div class="card">完成關卡<div class="big" id="doneCount">0 / 20</div></div><div class="card">累積經驗<div class="big" id="totalXp">0</div></div><div class="card">最佳速度<div class="big" id="bestSpeed">0</div><p>WPM</p></div><div class="card">平均正確率<div class="big" id="average">—</div></div></div><h2>成就徽章</h2><div id="badges" class="cards"></div><hr class="divider"><h2>最近任務紀錄</h2><div id="history" class="card">尚無紀錄。</div><p class="muted small">遊戲進度儲存在這個瀏覽器。清除瀏覽器資料或更換裝置後，紀錄不會自動同步。</p><button class="danger" onclick="resetAll()">重設遊戲進度</button></section>
+</main><footer>THE LAST MESSAGE · Every Word Reveals the Truth. · A typing adventure, 1947</footer>
 <script>
-const missions=[
- {title:"新手電報員",subtitle:"STAGE 01 · THE STATION",desc:"第一份電報：熟悉基本英文單字。",text:"open the door",seconds:60,clueTitle:"門邊的紙條",clue:"一張泛黃紙條上寫著 OPEN。門後似乎是舊車站的辦公室。"},
- {title:"加密訊息",subtitle:"STAGE 02 · THE CODE",desc:"第二份電報：輸入完整訊息，找出隱藏地點。",text:"the secret is hidden",seconds:55,clueTitle:"地下室的暗號",clue:"文件背面寫著：秘密藏在舊車站的地下室。有人刻意隱藏了這份資料。"},
- {title:"緊急通訊",subtitle:"STAGE 03 · THE WARNING",desc:"第三份電報：在限時內完成句子。",text:"meet me at the old station",seconds:45,clueTitle:"午夜的約定",clue:"一張車票背面留下約定：有人曾在舊車站等待一名神祕訪客。"},
- {title:"最後一封電報",subtitle:"FINAL STAGE · THE TRUTH",desc:"最後的傳送：完成最重要的一封電報。",text:"the truth will never be forgotten",seconds:45,clueTitle:"最後的真相",clue:"最後一封電報不是威脅，而是一份證詞。寄件者希望這段被抹去的歷史，終有一天能被世人記住。"}
+const chapters=[
+ {name:"第一章｜夜班訓練",place:"舊電報局",npc:"Arthur｜值班主管",icon:"🕵",intro:"「先熟悉鍵盤。每一個字母都可能是解開案件的關鍵。」",clue:"Arthur 的值班紀錄：Eleanor 在失蹤前，曾多次查閱舊車站的檔案。"},
+ {name:"第二章｜消失的訊息",place:"舊車站",npc:"Mabel｜車站職員",icon:"👩‍💼",intro:"「我記得那晚有人寄出一封沒有寄件人的電報。目的地寫著地下檔案室。」",clue:"車站收件簿：失蹤當晚，一封電報被標記為『不得銷毀』。"},
+ {name:"第三章｜地下檔案",place:"地下檔案室",npc:"Eleanor｜神祕留言",icon:"📜",intro:"「如果你找到這段訊息，代表你已經走到這裡。請繼續讀下去。」",clue:"檔案室備忘錄：有人刻意刪除一份城市歷史紀錄，原件被移往燈塔。"},
+ {name:"第四章｜暴雨警報",place:"海岸燈塔",npc:"警報員｜Morgan",icon:"🧭",intro:"「暴風雨快到了！訊號只能維持一分鐘，請把警告傳出去！」",clue:"燈塔傳訊紀錄：Eleanor 留下的最後座標指向舊電報局的地下室。"},
+ {name:"第五章｜最後真相",place:"電報局地下室",npc:"Eleanor｜最後的訊息",icon:"✉",intro:"「謝謝你沒有放棄。真相不應該被遺忘，現在請替我完成最後一次傳送。」",clue:"最後一封電報：Eleanor 保存了被竄改的城市紀錄，並把證據交給未來的調查者。你完成了她的託付。"}
 ];
-const STORE="lastMessageGame_v2";
-const freshState=()=>({unlocked:0,completed:[],history:[]});
-let state=loadState(),current=0,remaining=60,timerId=null,startedAt=0,active=false,finished=false;
+const raw=[
+["home","station","send","night","signal"],
+["letter","message","hidden","archive","record"],
+["under","clock","remember","evidence","truth"],
+["warning","storm","message","before","departure"],
+["memories","history","never","forgotten","final"]
+];
+const phrases=[
+[
+"a s d f j k l a s d f j k l a s d f j k l a s d f j k l a s d f j k l",
+"the red key is on the desk and the old map is beside the window",
+"open the station door read the note and write down every important word",
+"the night clerk checks each letter twice before sending a message across the city"
+],
+[
+"open the door and look for a small envelope under the wooden desk",
+"find the letter read the message and remember the name written in blue ink",
+"the station is quiet tonight but someone has left a light on upstairs",
+"send the signal to the old office and wait for the reply before sunrise"
+],
+[
+"the truth is hidden beneath the clock and the key is inside a silver box",
+"look beneath the old clock and find the paper that was folded four times",
+"someone erased the record but a copy may still exist in the archive room",
+"follow the silent signal through the station and do not leave the letter behind"
+],
+[
+"a storm is coming tonight and every station must receive the warning before midnight",
+"send the warning before the final train leaves because the bridge may soon close",
+"the platform is empty but a suitcase remains beside the last wooden bench",
+"we have very little time so check every word before you send the emergency message"
+],
+[
+"some memories must never be erased because every person deserves to know the truth",
+"the truth belongs to everyone and no secret should change the history of a city",
+"the last message will reveal everything if you can deliver it before the signal fades",
+"follow the evidence and protect the record because the past is part of our future"
+]
+];
+const levelData=[];
+for(let c=0;c<5;c++)for(let j=0;j<4;j++){
+ let text=phrases[c][j],type=c===0?(j===0?"字母練習":"基礎單字"):c===1?"單字與短語":c===2?"英文句子":c===3?"限時傳訊":"進階長句";
+ let seconds=c===0?75-j*3:c===1?90-j*4:c===2?105-j*5:c===3?115-j*5:130-j*6;
+ levelData.push({id:c*4+j,chapter:c,title:["鍵盤熟悉","單字傳送","訊息辨識","夜班考核"][j],text,seconds,lives:c<2?5:4,level:c*4+j+1,type,goal:c===0?"熟悉鍵盤位置":c===1?"正確輸入英文單字與短語":c===2?"完整輸入句子，注意空格":c===3?"在倒數時間內快速傳送": "完成較長訊息，維持穩定準確度"});
+}
+const STORE="tlm_adventure_v3";
+const fresh=()=>({unlocked:0,completed:{},history:[],xp:0,badges:[],bestCombo:0});
+let save=load(),current=0,active=false,ended=false,remaining=0,lives=3,combo=0,maxCombo=0,tick=null,startAt=0,correctCount=0,errorCount=0,soundOn=true;
 const $=id=>document.getElementById(id);
-function loadState(){try{const s=JSON.parse(localStorage.getItem(STORE));if(s&&Array.isArray(s.completed)&&Array.isArray(s.history))return s}catch(e){}return freshState()}
-function saveState(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){console.warn("無法儲存進度",e)}}
-function showPage(id){
- if(active && id!=="typing"){if(!confirm("任務正在進行中，離開將會中止本次挑戰。確定離開嗎？"))return;stopTimer();active=false;finished=true}
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id).classList.add("active");
- document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
- if(id==="map")renderMap();if(id==="clues")renderClues();if(id==="results")renderResults();
-}
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function load(){try{let x=JSON.parse(localStorage.getItem(STORE));if(x&&x.completed)return {...fresh(),...x}}catch(e){}return fresh()}
+function persist(){try{localStorage.setItem(STORE,JSON.stringify(save))}catch(e){}}
+function beep(f=550,d=.06,w="sine"){if(!soundOn)return;try{let C=window.AudioContext||window.webkitAudioContext;if(!window.ctx)window.ctx=new C();let o=window.ctx.createOscillator(),g=window.ctx.createGain();o.frequency.value=f;o.type=w;g.gain.setValueAtTime(.04,window.ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,window.ctx.currentTime+d);o.connect(g);g.connect(window.ctx.destination);o.start();o.stop(window.ctx.currentTime+d)}catch(e){}}
+$("sound").onclick=()=>{soundOn=!soundOn;$("sound").textContent=soundOn?"♫ 音效開":"♫ 音效關";if(soundOn)beep()};
+function go(id){if(active&&id!=="game"){if(!confirm("任務仍在進行，離開會中止本次挑戰。確定嗎？"))return;stop();active=false;ended=true}document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id).classList.add("active");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="map")renderMap();if(id==="collection")renderClues();if(id==="record")renderRecord();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.page));
 function renderMap(){
- $("mapUnlocked").textContent=(state.unlocked+1)+" / 4";$("mapClues").textContent=state.completed.length+" / 4";
- $("levelList").innerHTML=missions.map((m,i)=>{const done=state.completed.includes(i),locked=i>state.unlocked;return `<div class="level"><button ${locked?"disabled":""} class="${locked?"secondary":""}" onclick="beginLevel(${i})">${locked?"🔒":done?"✓":"✉"} ${String(i+1).padStart(2,"0")} · ${m.title}<small>${m.desc} ｜ ${done?"已完成，可再次挑戰":locked?"尚未解鎖":"可以開始"}</small></button></div>`}).join("");
+ let done=Object.keys(save.completed).length;$("progressText").textContent=done+" / 20";$("overallProgress").style.width=done/20*100+"%";let lv=Math.floor(save.xp/100)+1;$("rank").textContent="Lv. "+lv;$("xpText").textContent=save.xp+" XP · 距離下級 "+(100-save.xp%100)+" XP";$("bestCombo").textContent=save.bestCombo;
+ $("chapterList").innerHTML=chapters.map((ch,c)=>`<section><div class="row"><h2>${ch.name}</h2><span class="stage-pill">${ch.place}</span></div><p class="muted small">${ch.intro}</p><div class="level-grid">${levelData.filter(l=>l.chapter===c).map(l=>{let done=!!save.completed[l.id],open=l.id<=save.unlocked;return `<button class="level-card ${done?"done":open?"open":""}" ${open?`onclick="openLevel(${l.id})"`:"disabled"}><span class="level-no">LEVEL ${String(l.id+1).padStart(2,"0")}</span><strong>${done?"✓ ":""}${l.title}</strong><small>${l.type} · ${l.seconds} 秒<br>${done?"已完成｜可重玩":open?"已解鎖｜開始挑戰":"尚未解鎖"}</small></button>`}).join("")}</div></section>`).join("");
 }
-function beginLevel(i){
- if(i>state.unlocked)return;current=i;const m=missions[i];
- $("missionTitle").textContent=m.title;$("missionTag").textContent=m.subtitle;$("missionDesc").textContent=m.desc;
- $("targetText").textContent=m.text;$("typingInput").value="";$("typingInput").disabled=true;
- $("startBtn").disabled=false;$("startBtn").textContent="開始任務";$("typingStatus").textContent="準備好後，按下開始任務。";
- $("feedback").className="notice hidden";$("timer").textContent=m.seconds;$("accuracy").textContent="100%";$("wpm").textContent="0";$("typingProgress").style.width="0%";
- active=false;finished=false;stopTimer();showPage("typing");renderTarget("");
-}
-function startMission(){
- stopTimer();const m=missions[current];remaining=m.seconds;startedAt=Date.now();active=true;finished=false;
- $("typingInput").value="";$("typingInput").disabled=false;$("typingInput").focus();$("startBtn").disabled=true;
- $("timer").textContent=remaining;$("typingStatus").textContent="電報傳送中……";$("feedback").className="notice hidden";renderTarget("");
- timerId=setInterval(()=>{remaining--; $("timer").textContent=remaining;updateStats();if(remaining<=0)finishMission(false)},1000);
-}
-function stopTimer(){if(timerId){clearInterval(timerId);timerId=null}}
-function resetCurrent(){if(active&&!confirm("重新開始會放棄目前這次挑戰，確定嗎？"))return;beginLevel(current)}
-$("typingInput").addEventListener("input",()=>{
- if(!active||finished)return;const typed=$("typingInput").value,target=missions[current].text;
- // Ignore no characters: preserve exact case and spacing to teach accurate typing.
- renderTarget(typed);updateStats();
- if(typed===target)finishMission(true);
+function openLevel(id){if(id>save.unlocked)return;current=id;let l=levelData[id],ch=chapters[l.chapter];$("gameChapter").textContent=`CHAPTER ${l.chapter+1} · ${ch.place}`;$("gameTitle").textContent=`LEVEL ${String(id+1).padStart(2,"0")}｜${l.title}`;$("npcIcon").textContent=ch.icon;$("npcName").textContent=ch.npc;$("npcLine").textContent=ch.intro;$("difficulty").textContent=l.type;$("objective").textContent=l.goal+"。通關需正確率至少 85%。";$("time").textContent=l.seconds;$("acc").textContent="100%";$("speed").textContent="0";$("combo").textContent="0";$("lives").textContent="♥ ".repeat(l.lives);$("levelProgress").style.width="0%";$("answer").value="";$("answer").disabled=true;$("start").disabled=false;$("start").textContent="開始任務";$("message").className="notice";$("message").textContent="準備接收訊息。";$("gameHint").textContent="按開始後，使用實體或畫面鍵盤輸入。";renderTarget("");buildKeyboard();active=false;ended=false;stop();go("game")}
+function buildKeyboard(){let rows=["qwertyuiop","asdfghjkl","zxcvbnm"];$("keyboard").innerHTML=rows.map(r=>`<div class="key-row">${[...r].map(k=>`<button class="key" data-key="${k}">${k.toUpperCase()}</button>`).join("")}</div>`).join("")+`<div class="key-row"><button class="key space" data-key=" ">SPACE / 空格</button></div>`;$("keyboard").querySelectorAll(".key").forEach(b=>b.onclick=()=>{if(!active)return;let el=$("answer"),v=b.dataset.key;el.focus();let pos=el.selectionStart;let value=el.value;el.value=value.slice(0,pos)+v+value.slice(el.selectionEnd);el.setSelectionRange(pos+v.length,pos+v.length);el.dispatchEvent(new Event("input"))})}
+function renderTarget(value){let t=levelData[current].text,out="";for(let i=0;i<t.length;i++){let cl=i<value.length?(value[i]===t[i]?"correct":"wrong"):i===value.length?"cursor":"";out+=`<span class="${cl}">${esc(t[i])}</span>`}$("target").innerHTML=out;document.querySelectorAll(".key").forEach(k=>{k.classList.remove("next");if(k.dataset.key===t[value.length])k.classList.add("next")})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function startGame(){stop();let l=levelData[current];remaining=l.seconds;lives=l.lives;combo=0;maxCombo=0;correctCount=0;errorCount=0;startAt=Date.now();active=true;ended=false;$("answer").value="";$("answer").disabled=false;$("answer").focus();$("start").disabled=true;$("time").textContent=remaining;$("lives").textContent="♥ ".repeat(lives);$("message").className="notice";$("message").textContent="電報傳送中！請注意倒數與生命值。";beep(620,.12);tick=setInterval(()=>{remaining--;$("time").textContent=remaining;if(remaining<=10)$("time").style.color="var(--red)";else $("time").style.color="var(--gold)";if(remaining<=0)finish(false,"時間到！電報傳送逾時。")},1000)}
+function stop(){if(tick){clearInterval(tick);tick=null}}
+function retry(){if(active&&!confirm("重新挑戰會放棄目前進度，確定嗎？"))return;openLevel(current)}
+$("answer").addEventListener("input",()=>{if(!active||ended)return;let val=$("answer").value,target=levelData[current].text;let prev=val.length?val[val.length-1]:"";let idx=val.length-1;if(idx>=0){if(prev===target[idx]){correctCount++;combo++;maxCombo=Math.max(maxCombo,combo);beep(650,.035)}else{errorCount++;combo=0;lives--;beep(145,.22,"triangle");$("game-main")?.classList.add("shake");$("message").className="notice bad";$("message").textContent="✕ 字元錯誤！生命值 -1，請重新集中注意力。";let key=$(``);let kb=[...document.querySelectorAll(".key")].find(x=>x.dataset.key===prev);if(kb){kb.classList.add("miss");setTimeout(()=>kb.classList.remove("miss"),300)}$("lives").textContent="♥ ".repeat(Math.max(0,lives));document.body.style.animation="flash .2s";setTimeout(()=>document.body.style.animation="",220)}}
+ renderTarget(val);let accuracy=(correctCount+errorCount)?Math.round(correctCount/(correctCount+errorCount)*100):100;let mins=Math.max((Date.now()-startAt)/60000,.01);$("acc").textContent=accuracy+"%";$("speed").textContent=Math.round(correctCount/5/mins);$("combo").textContent=combo;$("levelProgress").style.width=Math.min(100,val.length/target.length*100)+"%";
+ if(lives<=0){finish(false,"生命值用完！請再練習一次。");return}if(val===target)finish(true,"電報成功送達！")
 });
-function renderTarget(typed){
- const target=missions[current].text;let out="";
- for(let i=0;i<target.length;i++){let cls="";if(i<typed.length)cls=typed[i]===target[i]?"char-correct":"char-wrong";else if(i===typed.length)cls="char-current";out+=`<span class="${cls}">${escapeHTML(target[i])}</span>`}
- $("targetText").innerHTML=out;
-}
-function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function calcStats(){
- const target=missions[current].text,typed=$("typingInput").value;let correct=0;
- for(let i=0;i<Math.min(typed.length,target.length);i++)if(typed[i]===target[i])correct++;
- const accuracy=typed.length?Math.round(correct/typed.length*100):100;
- const elapsed=Math.max((Date.now()-startedAt)/60000,1/60),wpm=Math.round(correct/5/elapsed);
- return {accuracy,wpm,correct,typed,target};
-}
-function updateStats(){
- const s=calcStats();$("accuracy").textContent=s.accuracy+"%";$("wpm").textContent=s.wpm;
- $("typingProgress").style.width=Math.min(100,s.typed.length/s.target.length*100)+"%";
-}
-function finishMission(success){
- if(finished)return;finished=true;active=false;stopTimer();$("typingInput").disabled=true;$("startBtn").disabled=false;$("startBtn").textContent="再試一次";
- const s=calcStats(),passed=success&&s.accuracy>=85,score=passed?Math.round(50+s.accuracy*.4+s.wpm*.5+Math.max(0,remaining)):0;
- if(passed){if(!state.completed.includes(current))state.completed.push(current);state.unlocked=Math.min(3,Math.max(state.unlocked,current+1))}
- const record={level:current,title:missions[current].title,passed,accuracy:s.accuracy,wpm:s.wpm,score,date:new Date().toLocaleString("zh-TW"),remaining};
- state.history.unshift(record);state.history=state.history.slice(0,50);saveState();
- const box=$("feedback");box.hidden=false;box.className="notice "+(passed?"success":"fail");
- box.innerHTML=passed?`<strong>✉ 電報傳送成功！</strong><br>獲得 ${score} 分。已解鎖線索「${missions[current].clueTitle}」。${current<3?"下一個調查地點已開放。":"你已完成全部四項調查，真相終於揭曉！"}<br><button style="margin-top:12px" onclick="showPage('map')">返回秘密地圖</button> <button class="secondary" style="margin-top:12px" onclick="showPage('clues')">閱讀線索</button>`:`<strong>訊息未能成功傳送。</strong><br>本次正確率 ${s.accuracy}%，通關需要完整輸入正確內容且正確率至少 85%。請重新挑戰。`;
- $("typingStatus").textContent=passed?"訊息已成功傳送。":"訊息傳送失敗。";renderTarget(s.typed);
-}
-function renderClues(){
- $("clueList").innerHTML=missions.map((m,i)=>{const got=state.completed.includes(i);return `<div class="card"><div class="eyebrow">EVIDENCE ${String(i+1).padStart(2,"0")}</div><h3>${got?"✉ "+m.clueTitle:"🔒 未知檔案"}</h3><p>${got?m.clue:`完成「${m.title}」任務後解鎖此線索。`}</p><span class="badge">${got?"已解密":"尚未解鎖"}</span></div>`}).join("");
-}
-function renderResults(){
- $("completedCount").textContent=state.completed.length+" / 4";
- $("totalScore").textContent=state.history.reduce((a,h)=>a+h.score,0);
- $("bestWpm").textContent=state.history.reduce((a,h)=>Math.max(a,h.wpm),0);
- $("history").innerHTML=state.history.length?state.history.map(h=>`<div><strong>${escapeHTML(h.title)}</strong> — ${h.passed?"任務成功":"任務失敗"}<br><span class="muted small">${escapeHTML(h.date||"")}</span><p>正確率：${h.accuracy}%｜速度：${h.wpm} WPM｜得分：${h.score}</p></div><hr class="rule">`).join(""):"目前還沒有任務紀錄。開始第一個任務吧！";
-}
-function resetProgress(){
- if(!confirm("確定要清除所有關卡、線索與成績紀錄嗎？此操作無法復原。"))return;
- state=freshState();saveState();renderResults();renderMap();renderClues();alert("遊戲進度已重設。");
-}
-renderMap();renderClues();renderResults();
-</script>
-</body>
-</html>
+function finish(win,why){if(ended)return;ended=true;active=false;stop();$("answer").disabled=true;$("start").disabled=false;$("start").textContent="再次挑戰";$("time").style.color="var(--gold)";let l=levelData[current],accuracy=(correctCount+errorCount)?Math.round(correctCount/(correctCount+errorCount)*100):100,mins=Math.max((Date.now()-startAt)/60000,.01),wpm=Math.round(correctCount/5/mins),passed=win&&accuracy>=85,xp=passed?35+Math.round(accuracy/10)+Math.min(20,Math.floor(wpm/3)):5;
+ if(passed){save.completed[current]={accuracy,wpm,xp,combo:maxCombo,date:new Date().toLocaleString("zh-TW")};save.unlocked=Math.max(save.unlocked,Math.min(19,current+1));save.xp+=xp;beep(850,.22);setTimeout(()=>beep(1100,.28),180)}else beep(130,.3,"triangle");
+ save.bestCombo=Math.max(save.bestCombo,maxCombo);save.history.unshift({id:current,title:l.title,passed,accuracy,wpm,xp,date:new Date().toLocaleString("zh-TW")});save.history=save.history.slice(0,60);checkBadges();persist();
+ $("message").className="result";$("message").innerHTML=passed?`<h2>✓ 電報成功送達</h2><p>${why}</p><p>正確率 <b>${accuracy}%</b>　速度 <b>${wpm} WPM</b>　最高連擊 <b>${maxCombo}</b></p><p>獲得 <b>${xp} XP</b>，${current<19?"下一關已解鎖！":"全部 20 關完成！你已揭開最後的真相。"}</p><button onclick="go('map')">返回關卡地圖</button> <button class="ghost" onclick="go('collection')">查看線索</button>`:`<h2>✕ 任務失敗</h2><p>${why}</p><p>正確率 ${accuracy}%　速度 ${wpm} WPM</p><p>別灰心，重新挑戰並留意每個字元。</p><button onclick="retry()">再試一次</button> <button class="ghost" onclick="go('map')">返回地圖</button>`;
+ $("gameHint").textContent=passed?"任務完成！":"挑戰結束。"}
+function checkBadges(){let defs=[["first","✉","初次傳訊","完成第一個關卡。",()=>Object.keys(save.completed).length>=1],["five","⭐","初露鋒芒","完成五個關卡。",()=>Object.keys(save.completed).length>=5],["ten","🏅","資深電報員","完成十個關卡。",()=>Object.keys(save.completed).length>=10],["all","👑","真相追尋者","完成全部二十個關卡。",()=>Object.keys(save.completed).length>=20],["combo","⚡","連擊高手","單次任務連續正確十次。",()=>save.bestCombo>=10],["speed","🚀","迅速傳訊","任務速度達到 35 WPM。",()=>save.history.some(x=>x.passed&&x.wpm>=35)],["perfect","🎯","完美電報","以 100% 正確率完成任務。",()=>save.history.some(x=>x.passed&&x.accuracy===100)]];defs.forEach(d=>{if(d[4]()&&!save.badges.includes(d[0]))save.badges.push(d[0])})}
+function renderClues(){ $("clues").innerHTML=chapters.map((c,i)=>{let got=Object.keys(save.completed).some(k=>Math.floor(Number(k)/4)===i);return `<div class="card clue ${got?"":"locked"}"><div class="eyebrow">CASE FILE 0${i+1}</div><h3>${got?"✉ "+c.place:"🔒 未解鎖線索"}</h3><p>${got?c.clue:"完成本章所有關卡後，解鎖調查資料。"}</p><span class="stage-pill">${got?"已取得":"調查中"}</span></div>`}).join("")}
+function renderRecord(){let hist=save.history,passed=hist.filter(x=>x.passed);$("doneCount").textContent=Object.keys(save.completed).length+" / 20";$("totalXp").textContent=save.xp;$("bestSpeed").textContent=hist.reduce((a,x)=>Math.max(a,x.wpm),0);$("average").textContent=passed.length?Math.round(passed.reduce((a,x)=>a+x.accuracy,0)/passed.length)+"%":"—";
+ let defs=[["first","✉","初次傳訊","完成第一個關卡。"],["five","⭐","初露鋒芒","完成五個關卡。"],["ten","🏅","資深電報員","完成十個關卡。"],["all","👑","真相追尋者","完成全部二十個關卡。"],["combo","⚡","連擊高手","單次任務連續正確十次。"],["speed","🚀","迅速傳訊","任務速度達到 35 WPM。"],["perfect","🎯","完美電報","以 100% 正確率完成任務。"]];$("badges").innerHTML=defs.map(d=>{let got=save.badges.includes(d[0]);return `<div class="card achievement ${got?"":"off"}"><div class="medal">${d[1]}</div><div><b>${d[2]}</b><p>${d[3]}</p><span class="stage-pill">${got?"已取得":"未取得"}</span></div></div>`}).join("");
+ $("history").innerHTML=hist.length?hist.slice(0,15).map(x=>`<div><b>${x.passed?"✓":"✕"} ${esc(x.title)}</b>　${x.passed?"成功":"失敗"}<p class="muted small">${esc(x.date)}｜正確率 ${x.accuracy}%｜${x.wpm} WPM｜${x.xp} XP</p></div><hr class="divider">`).join(""):"尚無紀錄。"}
+function resetAll(){if(!confirm("確定清除所有關卡進度、成績、經驗與徽章？此操作無法復原。"))return;save=fresh();persist();renderRecord();renderMap();renderClues();alert("進度已重設。")}
+renderMap();renderClues();renderRecord();
+</script></body></html>
