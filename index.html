@@ -19,10 +19,11 @@ footer{text-align:center;color:var(--muted);padding:22px;border-top:1px solid va
 @media(max-width:760px){header{padding:10px 12px}.brand{font-size:.86rem}nav{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}nav button{font-size:.75rem;padding:8px 3px}main{padding:20px 12px 45px}.game-layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(4,1fr)}.key{padding:11px 1px;font-size:.75rem}.game-main,.side-panel{padding:12px}}
 @media(max-width:420px){.stats{grid-template-columns:repeat(2,1fr)}.hero{min-height:340px}.key-row{gap:3px}.key{font-size:.67rem;padding:10px 0}.character{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.sound-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sound-controls button{white-space:nowrap}
 </style>
 </head>
 <body>
-<header><div class="brand">✉ THE LAST MESSAGE</div><nav><button class="active" data-page="home">首頁</button><button data-page="map">關卡地圖</button><button data-page="collection">線索收藏</button><button data-page="record">成績與成就</button></nav><button id="sound" class="ghost">♫ 音效開</button></header>
+<header><div class="brand">✉ THE LAST MESSAGE</div><nav><button class="active" data-page="home">首頁</button><button data-page="map">關卡地圖</button><button data-page="collection">線索收藏</button><button data-page="record">成績與成就</button></nav><div class="sound-controls"><button id="sound" class="ghost">♫ 音效開</button><button id="ambience" class="ghost">☾ 懸疑背景音關</button></div></header>
 <main>
 <section id="home" class="page active">
  <div class="hero"><div class="eyebrow">CLASSIFIED TRANSMISSION · 1947</div><h1>最後一封電報<br>THE LAST MESSAGE</h1><p class="tagline">Every Word Reveals the Truth.</p><p>1947 年，舊城電報局收到一封沒有署名的訊息。你將接手夜班工作，在倒數時間內正確傳送電報、解鎖調查地點，並找出失蹤電報員 Eleanor 留下的秘密。</p><div class="actions"><button onclick="go('map')">進入調查 →</button><button class="ghost" onclick="go('record')">查看任務紀錄</button></div></div>
@@ -96,8 +97,46 @@ let save=load(),current=0,active=false,ended=false,remaining=0,lives=3,combo=0,m
 const $=id=>document.getElementById(id);
 function load(){try{let x=JSON.parse(localStorage.getItem(STORE));if(x&&x.completed)return {...fresh(),...x}}catch(e){}return fresh()}
 function persist(){try{localStorage.setItem(STORE,JSON.stringify(save))}catch(e){}}
-function beep(f=550,d=.06,w="sine"){if(!soundOn)return;try{let C=window.AudioContext||window.webkitAudioContext;if(!window.ctx)window.ctx=new C();let o=window.ctx.createOscillator(),g=window.ctx.createGain();o.frequency.value=f;o.type=w;g.gain.setValueAtTime(.04,window.ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,window.ctx.currentTime+d);o.connect(g);g.connect(window.ctx.destination);o.start();o.stop(window.ctx.currentTime+d)}catch(e){}}
+function beep(f=550,d=.06,w="sine"){if(!soundOn)return;try{let C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!window.ctx)window.ctx=new C();let ctx=window.ctx;let play=()=>{let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.type=w;g.gain.setValueAtTime(.055,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+d)};if(ctx.state==="suspended"){ctx.resume().then(play).catch(()=>{});}else{play();}}catch(e){}}
 $("sound").onclick=()=>{soundOn=!soundOn;$("sound").textContent=soundOn?"♫ 音效開":"♫ 音效關";if(soundOn)beep()};
+
+// 原創懸疑氛圍音：低沉環境和弦與微弱高頻泛音，不使用外部音樂檔。
+let ambienceOn=false,ambienceNodes=[];
+function startAmbience(){
+ try{
+  let C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+  if(!window.ctx)window.ctx=new C();
+  let ctx=window.ctx;
+  const begin=()=>{
+   if(ambienceOn)return;
+   ambienceOn=true;
+   let master=ctx.createGain();master.gain.value=0.0001;master.connect(ctx.destination);
+   master.gain.setTargetAtTime(.035,ctx.currentTime,2.5);
+   [[55,"sine",.42],[82.41,"triangle",.16],[110,"sine",.10],[164.81,"sine",.035]].forEach(([hz,type,vol])=>{
+    let osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.type=type;osc.frequency.value=hz;gain.gain.value=vol;
+    osc.connect(gain);gain.connect(master);osc.start();ambienceNodes.push(osc,gain);
+   });
+   let lfo=ctx.createOscillator(),lfoGain=ctx.createGain();
+   lfo.frequency.value=.08;lfoGain.gain.value=.006;
+   lfo.connect(lfoGain);lfoGain.connect(master.gain);lfo.start();
+   ambienceNodes.push(lfo,lfoGain,master);
+   $("ambience").textContent="☾ 懸疑背景音開";
+  };
+  if(ctx.state==="suspended")ctx.resume().then(begin).catch(()=>{});else begin();
+ }catch(e){}
+}
+function stopAmbience(){
+ if(!ambienceOn)return;ambienceOn=false;
+ let ctx=window.ctx;
+ ambienceNodes.forEach(n=>{try{if(n.stop)n.stop();if(n.disconnect)n.disconnect()}catch(e){}});
+ ambienceNodes=[];$("ambience").textContent="☾ 懸疑背景音關";
+}
+$("ambience").onclick=()=>{if(ambienceOn)stopAmbience();else startAmbience();};
+// 先透過使用者點擊／按鍵啟用瀏覽器音訊，避免部分瀏覽器將音效保持在暫停狀態。
+function unlockAudio(){try{let C=window.AudioContext||window.webkitAudioContext;if(C){if(!window.ctx)window.ctx=new C();if(window.ctx.state==="suspended")window.ctx.resume().catch(()=>{});}}catch(e){}}
+document.addEventListener("pointerdown",unlockAudio,{once:true});
+document.addEventListener("keydown",unlockAudio,{once:true});
 function go(id){if(active&&id!=="game"){if(!confirm("任務仍在進行，離開會中止本次挑戰。確定嗎？"))return;stop();active=false;ended=true}document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id).classList.add("active");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="map")renderMap();if(id==="collection")renderClues();if(id==="record")renderRecord();window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.page));
 function renderMap(){
